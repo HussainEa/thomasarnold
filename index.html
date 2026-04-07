@@ -2,160 +2,173 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>البحث النهائي - توماس أرنولد</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    <title>عرض توماس أرنولد - Infographic Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        :root { --primary: #2c3e50; --secondary: #3498db; --accent: #e74c3c; --light: #ecf0f1; }
         * { box-sizing: border-box; }
-        body { margin: 0; padding: 0; background-color: #1a1a1a; font-family: 'Amiri', serif; }
+        body { margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; background: #999; }
         
-        /* تصميم الشريحة لتناسب مقاس الـ PDF */
         .slide { 
-            width: 297mm; height: 210mm; /* مقاس A4 بالعرض */
-            background: #111; color: white;
-            position: relative; overflow: hidden;
-            display: flex; flex-direction: column; justify-content: center;
-            padding: 60px; page-break-after: always;
-            border: 1px solid #333;
+            width: 297mm; height: 210mm; background: white; margin: 20px auto;
+            padding: 40px; position: relative; overflow: hidden; page-break-after: always;
+            border-bottom: 10px solid var(--primary);
         }
 
-        /* خلفية سينمائية متدرجة */
-        .slide::before {
-            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, rgba(44, 62, 80, 0.4) 0%, rgba(0, 0, 0, 0.9) 100%);
-            z-index: 1;
+        /* تصميم الغلاف */
+        .cover-layout { display: flex; align-items: center; justify-content: space-around; height: 100%; }
+        .arnold-img { 
+            width: 300px; height: 400px; border: 10px solid var(--secondary);
+            border-radius: 20px; background: url('https://i.ibb.co/WNJ0RvkG/Thomasarnoldorientalist.jpg') center/cover;
+            box-shadow: 15px 15px 0 var(--primary);
         }
+        .cover-text { text-align: center; max-width: 500px; }
+        .cover-text h1 { color: var(--primary); font-size: 45px; margin-bottom: 20px; border-bottom: 4px solid var(--accent); padding-bottom: 10px; }
 
-        .content { position: relative; z-index: 2; }
+        /* الأشكال الهندسية (المربعات) */
+        .header { display: flex; align-items: center; margin-bottom: 30px; border-right: 10px solid var(--secondary); padding-right: 20px; }
+        .header h2 { color: var(--primary); font-size: 35px; margin: 0; }
 
-        h1 { font-family: 'Aref Ruqaa', serif; font-size: 55px; color: #e74c3c; margin-bottom: 20px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); }
-        h2 { font-family: 'Aref Ruqaa', serif; font-size: 45px; color: #e74c3c; border-right: 8px solid #e74c3c; padding-right: 20px; margin-bottom: 30px; }
-        
-        ul { list-style: none; padding: 0; }
-        li { font-size: 28px; margin-bottom: 25px; line-height: 1.4; display: flex; align-items: center; }
-        li::before { content: "✦"; color: #e74c3c; margin-left: 15px; font-size: 20px; }
-
-        .highlight { color: #f1c40f; font-weight: bold; }
-
-        /* الشريحة الأولى (الغلاف) */
-        .cover { text-align: center; }
-        .cover-img { 
-            position: absolute; left: 50px; top: 50%; transform: translateY(-50%);
-            width: 350px; height: 450px; border: 5px solid #e74c3c;
-            box-shadow: 0 0 30px rgba(231, 76, 60, 0.5);
-            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Thomas_Walker_Arnold.jpg/330px-Thomas_Walker_Arnold.jpg');
-            background-size: cover; background-position: center; border-radius: 15px;
+        .infographic-grid { display: flex; justify-content: space-around; gap: 20px; margin-top: 40px; }
+        .info-card { 
+            background: var(--light); flex: 1; padding: 30px; border-radius: 15px; 
+            text-align: center; position: relative; border-top: 5px solid var(--secondary);
+            transition: 0.3s;
         }
-        .cover-text { margin-right: 400px; text-align: right; }
+        .info-card i { font-size: 40px; color: var(--secondary); margin-bottom: 20px; }
+        .info-card h3 { color: var(--primary); font-size: 24px; margin-bottom: 15px; }
+        .info-card p { font-size: 18px; color: #555; line-height: 1.6; }
 
-        /* كروت الشهادات */
-        .card { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; margin-bottom: 20px; border: 1px solid rgba(231,76,60,0.3); }
-        .card strong { font-size: 32px; color: #fff; display: block; margin-bottom: 10px; }
-        .card p { font-size: 24px; color: #ccc; margin: 0; font-style: italic; }
-
-        /* ترقيم الصفحات */
-        .page-num { position: absolute; bottom: 30px; left: 30px; color: #555; font-size: 18px; }
-
-        @media print {
-            body { background: none; }
-            .slide { border: none; margin: 0; }
+        /* الدائرة المركزية (زي صورة 4) */
+        .circle-container { display: flex; justify-content: center; align-items: center; height: 400px; position: relative; margin-top: 50px; }
+        .main-circle { 
+            width: 200px; height: 200px; background: var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: white;
+            text-align: center; font-size: 24px; font-weight: bold; z-index: 2;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
         }
+        .sub-node { 
+            position: absolute; width: 220px; background: var(--secondary); color: white;
+            padding: 15px; border-radius: 10px; text-align: center; z-index: 1;
+        }
+        .node-1 { top: 10%; right: 20%; }
+        .node-2 { bottom: 10%; right: 20%; }
+        .node-3 { top: 50%; left: 10%; transform: translateY(-50%); background: var(--accent); }
+
+        .footer-line { position: absolute; bottom: 20px; left: 40px; color: #ccc; font-size: 14px; }
+
+        @media print { body { background: none; } .slide { margin: 0; } }
     </style>
 </head>
 <body>
 
 <div class="slide">
-    <div class="cover-img"></div>
-    <div class="content cover-text">
-        <h1>منهج <span style="color:white">توماس أرنولد</span></h1>
-        <p style="font-size: 30px; color: #ccc;">فى إثبات سلمية انتشار الإسلام</p>
-        <hr style="border: 1px solid #e74c3c; width: 100px; margin: 30px 0;">
-        <div style="font-size: 24px; line-height: 2;">
-            <p>عمل الطالب: <span class="highlight">حسين حسن حسين أبوعقدة</span></p>
-            <p>تحت إشراف: <span class="highlight">د/ إيمان عبد الحكيم هاشم</span></p>
-            <p>قسم اللغة العربية - الفرقة الثالثة</p>
+    <div class="cover-layout">
+        <div class="arnold-img"></div>
+        <div class="cover-text">
+            <h1>منهج توماس أرنولد</h1>
+            <p style="font-size: 22px; color: #666;">إثبات سلمية انتشار الإسلام</p>
+            <div style="margin-top: 40px; text-align: right; background: #f9f9f9; padding: 20px; border-radius: 10px;">
+                <p>إعداد: <strong>حسين حسن حسين أبوعقدة</strong></p>
+                <p>إشراف: <strong>د/ إيمان عبد الحكيم هاشم</strong></p>
+                <p>جامعة عين شمس - 2026</p>
+            </div>
         </div>
     </div>
-    <div class="page-num">1</div>
 </div>
 
 <div class="slide">
-    <div class="content">
-        <h2>مدخل الدراسة</h2>
-        <ul>
-            <li><span class="highlight">الاستشراق المنصف:</span> أرنولد نموذج للبحث عن الحقيقة بعيداً عن التحيز.</li>
-            <li><span class="highlight">مشكلة البحث:</span> الرد على فرخية انتشار الدين "بالسيف".</li>
-            <li><span class="highlight">الأهمية:</span> إبراز الأدلة الوثائقية التي تثبت حرية العقيدة.</li>
-        </ul>
+    <div class="header"><h2>مدخل الدراسة</h2></div>
+    <div class="infographic-grid">
+        <div class="info-card">
+            <i class="fas fa-lightbulb"></i>
+            <h3>المشكلة</h3>
+            <p>تفنيد فرخية انتشار الإسلام بالسيف والرد على الشبهات.</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-shield-halved"></i>
+            <h3>الأهمية</h3>
+            <p>إبراز الوجه المنصف للاستشراق البريطاني من خلال أرنولد.</p>
+        </div>
+        <div class="info-card">
+            <i class="fas fa-book-open"></i>
+            <h3>المنهج</h3>
+            <p>الاعتماد على المنهج الوثائقي والمصادر التاريخية الأصلية.</p>
+        </div>
     </div>
-    <div class="page-num">2</div>
 </div>
 
 <div class="slide">
-    <div class="content">
-        <h2>سيرة الباحث وسياقه</h2>
-        <ul>
-            <li>السير توماس أرنولد <span class="highlight">(1864-1930)</span>؛ عالم بريطاني تخصص في الفلسفة واللغات.</li>
-            <li>اتسم منهجه بالدقة، الصبر، والاعتماد على <span class="highlight">المصادر الأصلية</span>.</li>
-            <li>كسر الموجة الهجومية السائدة في الاستشراق البريطاني في عصره.</li>
-        </ul>
+    <div class="header"><h2>المبحث الأول: سيرة المؤلف</h2></div>
+    <div style="margin-top: 50px; border-right: 5px dashed var(--secondary); padding-right: 30px;">
+        <div style="margin-bottom: 40px;">
+            <h3 style="color:var(--secondary)">1864 - 1930</h3>
+            <p style="font-size: 22px;">النشأة والتعليم في إنجلترا والتخصص في الدراسات الشرقية.</p>
+        </div>
+        <div style="margin-bottom: 40px;">
+            <h3 style="color:var(--secondary)">المرحلة الهندية</h3>
+            <p style="font-size: 22px;">الاحتكاك المباشر بالمجتمع المسلم وتأثيره على منهجه الفكري.</p>
+        </div>
+        <div>
+            <h3 style="color:var(--secondary)">كتاب "الدعوة إلى الإسلام"</h3>
+            <p style="font-size: 22px;">إصدار أهم مرجع استشراقي منصف في تاريخ العقيدة.</p>
+        </div>
     </div>
-    <div class="page-num">3</div>
 </div>
 
 <div class="slide">
-    <div class="content">
-        <h2>أدلة السلمية (الشام ومصر)</h2>
-        <ul>
-            <li>اعتبر الشعوب الأصلية الفاتحين العرب <span class="highlight">منقذين</span> من طغيان الروم.</li>
-            <li>أثبت أرنولد أن بقاء الكنائس والحرية المذهبية كانا الركيزة الأساسية.</li>
-            <li><span class="highlight">نظام الجزية:</span> حللها كضريبة عادلة مقابل الحماية الدفاعية.</li>
-        </ul>
+    <div class="header"><h2>المبحث الثاني: أدلة السلمية</h2></div>
+    <div class="circle-container">
+        <div class="main-circle">رؤية أرنولد<br>للانتشار</div>
+        <div class="sub-node node-1">تحرر شعوب الشام ومصر من ظلم الروم</div>
+        <div class="sub-node node-2">نظام الجزية كضريبة دفاعية عادلة</div>
+        <div class="sub-node node-3">بقاء الكنائس والحرية المذهبية المطلقة</div>
     </div>
-    <div class="page-num">4</div>
 </div>
 
 <div class="slide">
-    <div class="content">
-        <h2>انتشار الإسلام (آسيا وإفريقيا)</h2>
-        <ul>
-            <li><span class="highlight">سلطان القدوة:</span> في إندونيسيا والملايو، انتشر الدين عبر التجارة النزيهة.</li>
-            <li><span class="highlight">إسلام الغزاة:</span> اعتناق "المغول" لدين الشعوب المغلوبة أكبر دليل عقلي.</li>
-            <li><span class="highlight">المساواة:</span> في إفريقيا، كان الإسلام ملجأً للمضطهدين من القبلية والعنصرية.</li>
-        </ul>
+    <div class="header"><h2>الانتشار في آسيا وإفريقيا</h2></div>
+    <div style="display: flex; gap: 30px; margin-top: 50px;">
+        <div style="flex: 1; background: #f1f4f7; padding: 30px; border-radius: 20px;">
+            <h3 style="color:var(--accent)"><i class="fas fa-ship"></i> جنوب شرق آسيا</h3>
+            <p style="font-size: 20px;">التجارة والقدوة الحسنة كانت المحرك الأساسي في إندونيسيا والملايو.</p>
+        </div>
+        <div style="flex: 1; background: #f1f4f7; padding: 30px; border-radius: 20px;">
+            <h3 style="color:var(--accent)"><i class="fas fa-users"></i> إفريقيا والمغول</h3>
+            <p style="font-size: 20px;">مبدأ المساواة الاجتماعية واعتناق "المنتصر" لدين "المغلوب".</p>
+        </div>
     </div>
-    <div class="page-num">5</div>
 </div>
 
 <div class="slide">
-    <div class="content">
-        <h2>شهادات مؤيدة لمنهج أرنولد</h2>
-        <div class="card">
+    <div class="header"><h2>شهادات مؤيدة للمنهج</h2></div>
+    <div class="infographic-grid" style="align-items: stretch;">
+        <div class="info-card" style="background: white; border: 2px solid var(--light);">
             <strong>نجيب العقيقي</strong>
-            <p>"المرجع الأول والمنصف الذي جرد تاريخ الإسلام من دعاوى الإكراه".</p>
+            <p>"المرجع الأول للإنصاف".</p>
         </div>
-        <div class="card">
+        <div class="info-card" style="background: white; border: 2px solid var(--light);">
             <strong>ألفرد بتلر</strong>
-            <p>"اتفق مع أرنولد في أن الفتح العربي لمصر كان ضرورة أخلاقية".</p>
+            <p>"العرب منقذون لا غزاة".</p>
         </div>
-        <div class="card">
+        <div class="info-card" style="background: white; border: 2px solid var(--light);">
             <strong>غوستاف لوبون</strong>
-            <p>"ما عرف التاريخ فاتحاً أرحم من العرب ولا ديناً كدينهم".</p>
+            <p>"أرحم فاتحين في التاريخ".</p>
         </div>
     </div>
-    <div class="page-num">6</div>
 </div>
 
 <div class="slide">
-    <div class="content" style="text-align: center;">
-        <h2>الخاتمة وأهم النتائج</h2>
-        <ul style="display: inline-block; text-align: right;">
-            <li>الإسلام ضرورة حضارية واجتماعية قبلت بها الشعوب <span class="highlight">طواعية</span>.</li>
-            <li>السلمية هي المحرك الأساسي، والقوة كانت للدفاع عن الدولة لا لفرض العقيدة.</li>
-            <li>كتاب "الدعوة إلى الإسلام" يظل <span class="highlight">الوثيقة الأهم</span> في تاريخ الاستشراق المنصف.</li>
+    <div class="header"><h2>الخاتمة والنتائج</h2></div>
+    <div style="background: var(--primary); color: white; padding: 40px; border-radius: 20px; margin-top: 50px;">
+        <ul style="font-size: 24px; line-height: 2;">
+            <li>الإسلام ضرورة حضارية قبلت بها الشعوب طواعية.</li>
+            <li>المنهج الوثائقي دحض فكرة "الإكراه" تماماً.</li>
+            <li>أرنولد مدرسة إنسانية يجب إحياؤها في الدراسات المعاصرة.</li>
         </ul>
-        <h1 style="margin-top: 50px; font-size: 40px; color: white;">شكراً لحسن استماعكم</h1>
     </div>
-    <div class="page-num">7</div>
+    <h1 style="text-align: center; margin-top: 40px; color: var(--primary);">شكراً لحسن استماعكم</h1>
 </div>
 
 </body>
